@@ -1,0 +1,28 @@
+# Явные правила переводов строк, чтобы клон был одинаковым на всех машинах.
+# По умолчанию поведение зависит от core.autocrlf в настройках пользователя.
+
+* text=auto
+
+# Скрипты Windows: cmd.exe и PowerShell ожидают CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Код и конфиги — LF (кроссплатформенно, без лишних правок в diff)
+*.py text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.ini text eol=lf
+
+# Бинарные файлы не трогаем
+*.gguf binary
+*.dll binary
+*.exe binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.whl binary

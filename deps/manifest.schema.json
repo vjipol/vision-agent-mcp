@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vision-agent-mcp dependency manifest",
+  "description": "Описывает веса модели и рантайм llama.cpp, которые не хранятся в git. Используется scripts/fetch_deps.py.",
+  "type": "object",
+  "required": ["manifest_version", "model", "runtime"],
+  "properties": {
+    "manifest_version": { "type": "integer", "const": 1 },
+    "description": { "type": "string" },
+    "model": {
+      "type": "object",
+      "required": ["repo", "files"],
+      "properties": {
+        "repo": { "type": "string" },
+        "revision": { "type": "string" },
+        "license": { "type": "string" },
+        "homepage": { "type": "string" },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/file" }
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["build", "dest", "variants"],
+      "properties": {
+        "product": { "type": "string" },
+        "build": { "type": "string" },
+        "dest": { "type": "string" },
+        "license": { "type": "string" },
+        "homepage": { "type": "string" },
+        "variants": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": ["label", "archives"],
+            "properties": {
+              "label": { "type": "string" },
+              "notes": { "type": "string" },
+              "archives": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/file" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": ["name", "url", "size", "sha256"],
+      "properties": {
+        "name": { "type": "string" },
+        "dest": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "size": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

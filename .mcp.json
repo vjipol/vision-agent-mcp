@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "vision-agent": {
+      "type": "stdio",
+      "command": "cmd.exe",
+      "args": ["/c", "run_mcp.bat"]
+    }
+  }
+}
